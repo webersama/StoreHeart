@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,6 +15,7 @@
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MineStore beranda"><span class="brand-mark">M</span><span>Mine<span class="accent">Store</span></span></a>
     <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -65,7 +67,11 @@
 
     <section class="store-section section-wrap" id="store">
       <div class="section-heading">
-        <div><span class="eyebrow">PILIH KEBUTUHANMU</span><h2>Explore Our <span class="gradient-text">Store</span></h2><p>Temukan item yang cocok untuk petualanganmu.</p></div>
+        <div>
+          <span class="eyebrow">PILIH KEBUTUHANMU</span>
+          <h2>Explore Our <span class="gradient-text">Store</span></h2>
+          <p>Temukan item yang cocok untuk petualanganmu.</p>
+        </div>
         <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk..." aria-label="Cari produk"></div>
       </div>
       <div class="store-layout">
@@ -80,7 +86,14 @@
           </div>
         </aside>
         <div class="product-area">
-          <div class="product-toolbar"><span id="resultCount">Menampilkan produk</span><select id="sortSelect" aria-label="Urutkan produk"><option value="featured">Urutan rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+          <div class="product-toolbar">
+            <span id="resultCount">Menampilkan produk</span>
+            <select id="sortSelect" aria-label="Urutkan produk">
+              <option value="featured">Urutan rekomendasi</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+            </select>
+          </div>
           <div class="product-grid" id="productGrid" aria-live="polite"></div>
           <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>Produk tidak ditemukan</h3><p>Coba kata kunci atau kategori lainnya.</p></div>
         </div>
@@ -89,39 +102,70 @@
 
     <section class="about-section section-wrap" id="about">
       <div class="about-visual"><div class="about-emblem">✧</div><span>CRAFT YOUR LEGEND</span></div>
-      <div class="about-copy"><span class="eyebrow">TENTANG MINestore</span><h2>More than a store.<br><span class="gradient-text">A new adventure.</span></h2><p>MineStore adalah konsep toko digital untuk kebutuhan server Minecraft. Pilih produk, masukkan ke keranjang, lalu lanjutkan pemesanan melalui alur yang tersedia.</p><div class="about-points"><span>✓ Katalog mudah dijelajahi</span><span>✓ Ringkasan pesanan transparan</span><span>✓ Tampilan nyaman di desktop dan HP</span></div></div>
+      <div class="about-copy">
+        <span class="eyebrow">TENTANG MINestore</span>
+        <h2>More than a store.<br><span class="gradient-text">A new adventure.</span></h2>
+        <p>MineStore adalah konsep toko digital untuk kebutuhan server Minecraft. Pilih produk, masukkan ke keranjang, lalu lanjutkan pemesanan melalui alur yang tersedia.</p>
+        <div class="about-points">
+          <span>✓ Katalog mudah dijelajahi</span>
+          <span>✓ Ringkasan pesanan transparan</span>
+          <span>✓ Tampilan nyaman di desktop dan HP</span>
+        </div>
+      </div>
     </section>
 
     <section class="faq-section section-wrap" id="faq">
-      <div class="section-heading centered"><div><span class="eyebrow">PUNYA PERTANYAAN?</span><h2>Frequently Asked <span class="gradient-text">Questions</span></h2></div></div>
+      <div class="section-heading centered">
+        <div><span class="eyebrow">PUNYA PERTANYAAN?</span><h2>Frequently Asked <span class="gradient-text">Questions</span></h2></div>
+      </div>
       <div class="faq-list">
         <details><summary>Bagaimana cara membeli produk?</summary><p>Pilih produk, tekan tombol Tambah, buka keranjang, lalu lanjutkan ke checkout.</p></details>
         <details><summary>Apakah pembayaran sudah otomatis?</summary><p>Belum. Versi ini adalah template frontend. Hubungkan payment gateway dan backend sebelum menerima pembayaran sungguhan.</p></details>
-        <details><summary>Bagaimana produk dikirim?</summary><p>Setelah checkout demo, detail pesanan dapat disalin dan dikirim ke admin untuk diproses secara manual.</p></details>
+        <details><summary>Bagaimana produk dikirim?</summary><p>Setelah checkout, detail pesanan dapat dikirim ke admin untuk diproses secara manual.</p></details>
       </div>
     </section>
 
     <section class="contact-section section-wrap" id="contact">
-      <div><span class="eyebrow">NEED SOME HELP?</span><h2>Let's talk, <span class="gradient-text">player.</span></h2><p>Tambahkan tautan Discord atau WhatsApp admin tokomu di tombol berikut.</p></div>
-      <a class="button button-outline" href="mailto:admin@example.com">✉ Hubungi Admin</a>
+      <div>
+        <span class="eyebrow">NEED SOME HELP?</span>
+        <h2>Let's talk, <span class="gradient-text">player.</span></h2>
+        <p>Hubungi admin MineStore melalui WhatsApp atau Discord.</p>
+      </div>
+      <a class="button button-outline" href="https://wa.me/6287868477225" target="_blank" rel="noopener noreferrer">💬 Hubungi WhatsApp</a>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">M</span><span>Mine<span class="accent">Store</span></span></a><p>© <span id="year"></span> MineStore. Fan-made store template. Not affiliated with Mojang or Microsoft.</p><a href="#home">Kembali ke atas ↑</a></footer>
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-mark">M</span><span>Mine<span class="accent">Store</span></span></a>
+    <p>© <span id="year"></span> MineStore. Fan-made store template. Not affiliated with Mojang or Microsoft.</p>
+    <a href="#home">Kembali ke atas ↑</a>
+  </footer>
 
   <div class="overlay hidden" id="overlay"></div>
+
   <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
-    <div class="drawer-header"><div><span class="eyebrow">YOUR ITEMS</span><h2>Keranjang</h2></div><button class="icon-button" id="closeCartButton" aria-label="Tutup keranjang">✕</button></div>
+    <div class="drawer-header">
+      <div><span class="eyebrow">YOUR ITEMS</span><h2>Keranjang</h2></div>
+      <button class="icon-button" id="closeCartButton" aria-label="Tutup keranjang">✕</button>
+    </div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer"><div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button class="button full-width" id="checkoutButton">Lanjut Checkout →</button><p class="tiny-note">Checkout pada template ini belum memproses pembayaran.</p></div>
+    <div class="cart-footer">
+      <div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div>
+      <button class="button full-width" id="checkoutButton">Lanjut Checkout →</button>
+      <p class="tiny-note">Checkout pada template ini belum memproses pembayaran.</p>
+    </div>
   </aside>
 
   <div class="modal hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close icon-button" data-close-modal aria-label="Tutup">✕</button><div id="modalContent"></div>
+    <button class="modal-close icon-button" data-close-modal aria-label="Tutup">✕</button>
+    <div id="modalContent"></div>
   </div>
+
   <div class="modal hidden checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <button class="modal-close icon-button" data-close-modal aria-label="Tutup">✕</button>
-    <span class="eyebrow">FINAL STEP</span><h2 id="checkoutTitle">Detail Pemesanan</h2>
+    <span class="eyebrow">FINAL STEP</span>
+    <h2 id="checkoutTitle">Detail Pemesanan</h2>
+
     <form id="checkoutForm">
       <label>Nama pemain<input name="player" required maxlength="24" placeholder="Nama Minecraft kamu"></label>
       <label>Username Discord (opsional)<input name="discord" maxlength="40" placeholder="contoh: pemain#0000"></label>
@@ -129,8 +173,28 @@
       <div class="checkout-total"><span>Total pesanan</span><strong id="checkoutTotal">Rp0</strong></div>
       <button class="button full-width" type="submit">Buat Ringkasan Pesanan</button>
     </form>
-    <div class="success-panel hidden" id="successPanel"><div class="success-icon">✓</div><h3>Ringkasan siap!</h3><p>Salin detail pesanan dan kirim ke admin toko untuk konfirmasi.</p><pre id="orderSummary"></pre><button class="button full-width" id="copyOrderButton">Salin Pesanan</button></div>
+
+    <div class="success-panel hidden" id="successPanel">
+      <div class="success-icon">✓</div>
+      <h3>Ringkasan siap!</h3>
+      <p>Pilih cara menghubungi admin untuk mengirim detail pesanan.</p>
+
+      <pre id="orderSummary"></pre>
+
+      <button class="button full-width" id="whatsappOrderButton" type="button">
+        💬 Lanjutkan via WhatsApp
+      </button>
+
+      <button class="button button-outline full-width" id="discordOrderButton" type="button">
+        🎮 Bergabung via Discord
+      </button>
+
+      <button class="button button-outline full-width" id="copyOrderButton" type="button">
+        📋 Salin Pesanan
+      </button>
+    </div>
   </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
