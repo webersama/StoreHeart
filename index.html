@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="MineStore - toko kebutuhan server Minecraft.">
+  <title>MineStore — Minecraft Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MineStore beranda"><span class="brand-mark">M</span><span>Mine<span class="accent">Store</span></span></a>
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#store" class="nav-link">Store</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-button" id="openCartButton" aria-label="Buka keranjang">🛒 <span id="cartCount">0</span></button>
+      <button class="button button-small" id="loginButton">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot"></span> YOUR ADVENTURE STARTS HERE</span>
+        <h1>MINECRAFT<br><span class="gradient-text">STORE</span></h1>
+        <h2>Buy. Play. Enjoy!</h2>
+        <p>Dapatkan rank, kit, dan item favorit untuk pengalaman bermain yang lebih seru di server.</p>
+        <div class="hero-actions">
+          <a class="button" href="#store">🛒 Belanja Sekarang</a>
+          <a class="button button-outline" href="#about">Lihat Detail <span>›</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>⚡</strong><span><b>Proses cepat</b><small>Pesanan diproses admin</small></span></div>
+          <div><strong>🛡️</strong><span><b>Transaksi aman</b><small>Informasi jelas</small></span></div>
+          <div><strong>🎧</strong><span><b>Support</b><small>Bantuan pelanggan</small></span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi dunia voxel fantasi">
+        <div class="orb orb-a"></div><div class="orb orb-b"></div>
+        <div class="floating-cube cube-one">◆</div><div class="floating-cube cube-two">✦</div>
+        <div class="portal"><span>✦</span><b>LEVEL UP</b><small>YOUR JOURNEY</small></div>
+        <div class="island"><div class="island-grass"></div><div class="island-rock"></div><div class="crystal">◆</div></div>
+        <div class="art-caption">EXPLORE · BUILD · CONQUER</div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap">
+      <div><span>⚡</span><b>Proses praktis</b><small>Alur pemesanan jelas</small></div>
+      <div><span>💎</span><b>Produk pilihan</b><small>Untuk petualanganmu</small></div>
+      <div><span>🎁</span><b>Promo menarik</b><small>Cek katalog terbaru</small></div>
+      <div><span>💬</span><b>Bantuan admin</b><small>Siap membantu</small></div>
+    </section>
+
+    <section class="store-section section-wrap" id="store">
+      <div class="section-heading">
+        <div><span class="eyebrow">PILIH KEBUTUHANMU</span><h2>Explore Our <span class="gradient-text">Store</span></h2><p>Temukan item yang cocok untuk petualanganmu.</p></div>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk..." aria-label="Cari produk"></div>
+      </div>
+      <div class="store-layout">
+        <aside class="category-panel">
+          <h3>Kategori</h3>
+          <div class="category-list" id="categoryList">
+            <button class="category-button selected" data-category="Semua">✦ Semua Produk</button>
+            <button class="category-button" data-category="Rank & Kit">👑 Rank & Kit</button>
+            <button class="category-button" data-category="Membership">💎 Membership</button>
+            <button class="category-button" data-category="Cosmetic">✨ Cosmetic</button>
+            <button class="category-button" data-category="Item">🎒 Item</button>
+          </div>
+        </aside>
+        <div class="product-area">
+          <div class="product-toolbar"><span id="resultCount">Menampilkan produk</span><select id="sortSelect" aria-label="Urutkan produk"><option value="featured">Urutan rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>Produk tidak ditemukan</h3><p>Coba kata kunci atau kategori lainnya.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-visual"><div class="about-emblem">✧</div><span>CRAFT YOUR LEGEND</span></div>
+      <div class="about-copy"><span class="eyebrow">TENTANG MINestore</span><h2>More than a store.<br><span class="gradient-text">A new adventure.</span></h2><p>MineStore adalah konsep toko digital untuk kebutuhan server Minecraft. Pilih produk, masukkan ke keranjang, lalu lanjutkan pemesanan melalui alur yang tersedia.</p><div class="about-points"><span>✓ Katalog mudah dijelajahi</span><span>✓ Ringkasan pesanan transparan</span><span>✓ Tampilan nyaman di desktop dan HP</span></div></div>
+    </section>
+
+    <section class="faq-section section-wrap" id="faq">
+      <div class="section-heading centered"><div><span class="eyebrow">PUNYA PERTANYAAN?</span><h2>Frequently Asked <span class="gradient-text">Questions</span></h2></div></div>
+      <div class="faq-list">
+        <details><summary>Bagaimana cara membeli produk?</summary><p>Pilih produk, tekan tombol Tambah, buka keranjang, lalu lanjutkan ke checkout.</p></details>
+        <details><summary>Apakah pembayaran sudah otomatis?</summary><p>Belum. Versi ini adalah template frontend. Hubungkan payment gateway dan backend sebelum menerima pembayaran sungguhan.</p></details>
+        <details><summary>Bagaimana produk dikirim?</summary><p>Setelah checkout demo, detail pesanan dapat disalin dan dikirim ke admin untuk diproses secara manual.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div><span class="eyebrow">NEED SOME HELP?</span><h2>Let's talk, <span class="gradient-text">player.</span></h2><p>Tambahkan tautan Discord atau WhatsApp admin tokomu di tombol berikut.</p></div>
+      <a class="button button-outline" href="mailto:admin@example.com">✉ Hubungi Admin</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">M</span><span>Mine<span class="accent">Store</span></span></a><p>© <span id="year"></span> MineStore. Fan-made store template. Not affiliated with Mojang or Microsoft.</p><a href="#home">Kembali ke atas ↑</a></footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR ITEMS</span><h2>Keranjang</h2></div><button class="icon-button" id="closeCartButton" aria-label="Tutup keranjang">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button class="button full-width" id="checkoutButton">Lanjut Checkout →</button><p class="tiny-note">Checkout pada template ini belum memproses pembayaran.</p></div>
+  </aside>
+
+  <div class="modal hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close icon-button" data-close-modal aria-label="Tutup">✕</button><div id="modalContent"></div>
+  </div>
+  <div class="modal hidden checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="modal-close icon-button" data-close-modal aria-label="Tutup">✕</button>
+    <span class="eyebrow">FINAL STEP</span><h2 id="checkoutTitle">Detail Pemesanan</h2>
+    <form id="checkoutForm">
+      <label>Nama pemain<input name="player" required maxlength="24" placeholder="Nama Minecraft kamu"></label>
+      <label>Username Discord (opsional)<input name="discord" maxlength="40" placeholder="contoh: pemain#0000"></label>
+      <label>Catatan pesanan<textarea name="note" rows="3" maxlength="300" placeholder="Contoh: nickname dan server"></textarea></label>
+      <div class="checkout-total"><span>Total pesanan</span><strong id="checkoutTotal">Rp0</strong></div>
+      <button class="button full-width" type="submit">Buat Ringkasan Pesanan</button>
+    </form>
+    <div class="success-panel hidden" id="successPanel"><div class="success-icon">✓</div><h3>Ringkasan siap!</h3><p>Salin detail pesanan dan kirim ke admin toko untuk konfirmasi.</p><pre id="orderSummary"></pre><button class="button full-width" id="copyOrderButton">Salin Pesanan</button></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
