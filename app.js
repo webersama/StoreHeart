@@ -79,27 +79,59 @@
   $("overlay").addEventListener("click",()=>{closeCart();closeModals()});
   $("checkoutButton").addEventListener("click",openCheckout);
 
-  // CHECKOUT: MEMBUAT RINGKASAN PESANAN
-  $("checkoutForm").addEventListener("submit",e=>{
-    e.preventDefault();if(!cart.length)return;
-    const data=new FormData(e.currentTarget);
-    const lines=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `- ${p.name} x${i.qty}: ${rupiah(p.price*i.qty)}`}).join("\n");
 
-    const summary=`PESANAN ${STORE_CONFIG.storeName}
-Nama pemain: ${data.get("player")}
-Discord: ${data.get("discord")||"-"}
+  // CHECKOUT: MEMBUAT RINGKASAN PESANAN
+  $("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    try {
+      if (!cart.length) {
+        notify("Keranjang masih kosong.");
+        return;
+      }
+
+      const form = $("checkoutForm");
+      const data = new FormData(form);
+
+      const player = data.get("player");
+      const discord = data.get("discord") || "-";
+      const note = data.get("note") || "-";
+
+      const lines = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        return `- ${product.name} x${item.qty}: ${rupiah(product.price * item.qty)}`;
+      }).join("\n");
+
+      const summary = `PESANAN ${STORE_CONFIG.storeName}
+Nama pemain: ${player}
+Discord: ${discord}
 
 Produk:
 ${lines}
 
 Total: ${rupiah(cartTotal())}
-Catatan: ${data.get("note")||"-"}
+Catatan: ${note}
 
 Mohon konfirmasi ketersediaan dan instruksi pembayaran kepada admin.`;
 
-    $("orderSummary").textContent=summary;
-    $("checkoutForm").classList.add("hidden");
-    $("successPanel").classList.remove("hidden");
+      $("orderSummary").textContent = summary;
+
+      // Tampilkan panel ringkasan
+      form.classList.add("hidden");
+      $("successPanel").classList.remove("hidden");
+
+      // Pastikan panel terlihat
+      $("successPanel").style.display = "block";
+
+      // Atur posisi modal ke bagian atas
+      $("checkoutModal").scrollTop = 0;
+
+      notify("Ringkasan pesanan berhasil dibuat!");
+
+    } catch (error) {
+      console.error("Checkout error:", error);
+      notify("Terjadi kesalahan saat membuat pesanan.");
+    }
   });
 
   // TOMBOL WHATSAPP ADMIN
